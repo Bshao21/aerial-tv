@@ -1,0 +1,15 @@
+name: Sync Fork with Upstream
+
+on:
+  schedule:
+    - cron: '0 0 * * *'  # 每天 UTC 0 点（北京时间 8 点）自动同步
+  workflow_dispatch:      # 也支持在 Actions 页面手动点击触发
+
+jobs:
+  sync:
+    uses: georgeharker/sync-fork-reusable/.github/workflows/sync-fork-reusable.yml@main
+    with:
+      target-branch: 'main'   # 你的仓库要更新的分支
+      source-branch: 'main'   # 上游仓库的分支（Aerial 主分支通常是 main）
+    secrets:
+      gh-token: ${{ secrets.GITHUB_TOKEN }}
